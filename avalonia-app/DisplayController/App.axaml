@@ -1,0 +1,32 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DisplayController.App"
+             RequestedThemeVariant="Dark">
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://DisplayController/Styles/AppStyles.axaml"/>
+    </Application.Styles>
+
+    <Application.Resources>
+        <!-- Colors -->
+        <Color x:Key="DisplayBackground">#000000</Color>
+        <Color x:Key="DisplayText">#FF0000</Color>
+        <Color x:Key="StatusBarBackground">#1A1A1A</Color>
+        <Color x:Key="CardBackground">#1E1E1E</Color>
+        <Color x:Key="AccentColor">#FF5252</Color>
+        <Color x:Key="TextPrimary">#FFFFFF</Color>
+        <Color x:Key="TextSecondary">#CCCCCC</Color>
+        <Color x:Key="TextMuted">#888888</Color>
+        <Color x:Key="StatusGreen">#00FF00</Color>
+        <Color x:Key="StatusRed">#FF0000</Color>
+
+        <!-- Brushes -->
+        <SolidColorBrush x:Key="DisplayBackgroundBrush" Color="{StaticResource DisplayBackground}"/>
+        <SolidColorBrush x:Key="DisplayTextBrush" Color="{StaticResource DisplayText}"/>
+        <SolidColorBrush x:Key="StatusBarBackgroundBrush" Color="{StaticResource StatusBarBackground}"/>
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackground}"/>
+        <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    </Application.Resources>
+
+</Application>

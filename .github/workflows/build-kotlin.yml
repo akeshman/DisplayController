@@ -1,0 +1,53 @@
+name: Build Kotlin Android
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/build-kotlin.yml'
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Native Kotlin Android
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x android-app/gradlew
+
+      - name: Build Debug APK
+        run: |
+          cd android-app
+          ./gradlew assembleDebug
+
+      - name: Build Release APK
+        run: |
+          cd android-app
+          ./gradlew assembleRelease
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DisplayController-Kotlin-Debug
+          path: android-app/app/build/outputs/apk/debug/*.apk
+
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DisplayController-Kotlin-Release
+          path: android-app/app/build/outputs/apk/release/*.apk

@@ -1,0 +1,107 @@
+name: Build Avalonia
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'avalonia-app/**'
+      - '.github/workflows/build-avalonia.yml'
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:  # Ручной запуск
+
+jobs:
+  build-desktop:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+            name: Windows
+          - os: macos-latest
+            rid: osx-x64
+            name: macOS-Intel
+          - os: macos-latest
+            rid: osx-arm64
+            name: macOS-ARM
+          - os: ubuntu-latest
+            rid: linux-x64
+            name: Linux
+
+    runs-on: ${{ matrix.os }}
+    name: Desktop - ${{ matrix.name }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore avalonia-app/DisplayController.Desktop
+
+      - name: Build
+        run: dotnet build avalonia-app/DisplayController.Desktop -c Release --no-restore
+
+      - name: Publish
+        run: dotnet publish avalonia-app/DisplayController.Desktop -c Release -r ${{ matrix.rid }} --self-contained -o ./publish/${{ matrix.rid }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DisplayController-${{ matrix.name }}
+          path: ./publish/${{ matrix.rid }}
+
+  build-android:
+    runs-on: ubuntu-latest
+    name: Android
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'microsoft'
+          java-version: '17'
+
+      - name: Install Android workload
+        run: dotnet workload install android
+
+      - name: Restore dependencies
+        run: dotnet restore avalonia-app/DisplayController.Android
+
+      - name: Build APK
+        run: dotnet publish avalonia-app/DisplayController.Android -c Release -f net8.0-android -o ./publish/android
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DisplayController-Android-APK
+          path: ./publish/android/*.apk
+
+  release:
+    needs: [build-desktop, build-android]
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ./artifacts
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: ./artifacts/**/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

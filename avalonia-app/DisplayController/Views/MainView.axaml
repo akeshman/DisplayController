@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DisplayController.ViewModels"
+             xmlns:views="using:DisplayController.Views"
+             x:Class="DisplayController.Views.MainView"
+             x:DataType="vm:MainViewModel"
+             Background="{StaticResource DisplayBackgroundBrush}">
+
+    <Design.DataContext>
+        <vm:MainViewModel/>
+    </Design.DataContext>
+
+    <Panel>
+        <!-- Main Display -->
+        <Grid RowDefinitions="Auto,*">
+
+            <!-- Status Bar -->
+            <Border Grid.Row="0"
+                    Background="{StaticResource StatusBarBackgroundBrush}"
+                    Padding="10"
+                    IsVisible="{Binding IsStatusBarVisible}">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                    <!-- Status Indicator -->
+                    <Ellipse Grid.Column="0"
+                             Classes="statusIndicator"
+                             Fill="{Binding StatusIndicatorColor}"/>
+
+                    <!-- Status Text -->
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding ServerStatus}"
+                               Foreground="#888888"
+                               FontSize="12"
+                               VerticalAlignment="Center"
+                               Margin="10,0,0,0"/>
+
+                    <!-- Settings Button -->
+                    <Button Grid.Column="2"
+                            Content="⚙"
+                            FontSize="18"
+                            Background="Transparent"
+                            Foreground="#888888"
+                            Command="{Binding OpenSettingsCommand}"/>
+                </Grid>
+            </Border>
+
+            <!-- Display Area with 5 lines -->
+            <Grid Grid.Row="1"
+                  RowDefinitions="*,*,*,*,*"
+                  PointerPressed="OnDisplayTapped">
+
+                <TextBlock Grid.Row="0"
+                           Classes="displayLine"
+                           Text="{Binding Line1}"
+                           FontSize="{Binding TextSize}"
+                           Foreground="{Binding TextColor}"/>
+
+                <TextBlock Grid.Row="1"
+                           Classes="displayLine"
+                           Text="{Binding Line2}"
+                           FontSize="{Binding TextSize}"
+                           Foreground="{Binding TextColor}"/>
+
+                <TextBlock Grid.Row="2"
+                           Classes="displayLine"
+                           Text="{Binding Line3}"
+                           FontSize="{Binding TextSize}"
+                           Foreground="{Binding TextColor}"/>
+
+                <TextBlock Grid.Row="3"
+                           Classes="displayLine"
+                           Text="{Binding Line4}"
+                           FontSize="{Binding TextSize}"
+                           Foreground="{Binding TextColor}"/>
+
+                <TextBlock Grid.Row="4"
+                           Classes="displayLine"
+                           Text="{Binding Line5}"
+                           FontSize="{Binding TextSize}"
+                           Foreground="{Binding TextColor}"/>
+            </Grid>
+        </Grid>
+
+        <!-- Settings Overlay -->
+        <Border Background="#E0000000"
+                IsVisible="{Binding IsSettingsOpen}">
+            <views:SettingsView DataContext="{Binding}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               MaxWidth="500"
+                               MaxHeight="700"/>
+        </Border>
+    </Panel>
+
+</UserControl>

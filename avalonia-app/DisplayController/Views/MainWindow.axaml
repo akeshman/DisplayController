@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DisplayController.ViewModels"
+        xmlns:views="using:DisplayController.Views"
+        x:Class="DisplayController.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Display Controller"
+        Background="{StaticResource DisplayBackgroundBrush}"
+        Width="800"
+        Height="480"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainViewModel/>
+    </Design.DataContext>
+
+    <views:MainView DataContext="{Binding}"/>
+
+</Window>

@@ -1,0 +1,159 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DisplayController.ViewModels"
+             x:Class="DisplayController.Views.SettingsView"
+             x:DataType="vm:MainViewModel"
+             Background="#121212"
+             Padding="16"
+             CornerRadius="12">
+
+    <ScrollViewer>
+        <StackPanel Spacing="12" Width="400">
+
+            <!-- Header -->
+            <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
+                <TextBlock Grid.Column="0"
+                           Text="Настройки"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+                <Button Grid.Column="2"
+                        Content="✕"
+                        FontSize="18"
+                        Background="Transparent"
+                        Foreground="#888888"
+                        Command="{Binding CloseSettingsCommand}"/>
+            </Grid>
+
+            <!-- Server Settings Section -->
+            <TextBlock Classes="sectionHeader" Text="НАСТРОЙКИ СЕРВЕРА"/>
+
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Порт сервера" Foreground="#CCCCCC" FontSize="14"/>
+                        <TextBox x:Name="PortInput"
+                                 Text="9854"
+                                 Watermark="9854"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Токен авторизации" Foreground="#CCCCCC" FontSize="14"/>
+                        <TextBox x:Name="TokenInput"
+                                 Text="A1545fe1ew484897we31efKL9"
+                                 PasswordChar="•"
+                                 Watermark="Bearer token"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Display Settings Section -->
+            <TextBlock Classes="sectionHeader" Text="НАСТРОЙКИ ДИСПЛЕЯ"/>
+
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <!-- Text Size -->
+                    <StackPanel Spacing="4">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Размер текста" Foreground="#CCCCCC" FontSize="14"/>
+                            <TextBlock x:Name="TextSizeLabel"
+                                       Grid.Column="1"
+                                       Text="22sp"
+                                       Foreground="White"
+                                       FontSize="14"/>
+                        </Grid>
+                        <Slider x:Name="TextSizeSlider"
+                                Minimum="14"
+                                Maximum="48"
+                                Value="22"
+                                TickFrequency="1"
+                                IsSnapToTickEnabled="True"/>
+                    </StackPanel>
+
+                    <!-- Text Color -->
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Цвет текста" Foreground="#CCCCCC" FontSize="14"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Border x:Name="ColorRed" Classes="colorBox selected" Background="#FF0000"
+                                    PointerPressed="OnColorSelected" Tag="#FF0000"/>
+                            <Border x:Name="ColorGreen" Classes="colorBox" Background="#00FF00"
+                                    PointerPressed="OnColorSelected" Tag="#00FF00"/>
+                            <Border x:Name="ColorBlue" Classes="colorBox" Background="#0088FF"
+                                    PointerPressed="OnColorSelected" Tag="#0088FF"/>
+                            <Border x:Name="ColorYellow" Classes="colorBox" Background="#FFFF00"
+                                    PointerPressed="OnColorSelected" Tag="#FFFF00"/>
+                            <Border x:Name="ColorWhite" Classes="colorBox" Background="#FFFFFF"
+                                    PointerPressed="OnColorSelected" Tag="#FFFFFF"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Toggles -->
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Не выключать экран" Foreground="#CCCCCC" FontSize="14" VerticalAlignment="Center"/>
+                        <ToggleSwitch x:Name="KeepScreenOnSwitch" Grid.Column="1" IsChecked="True"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Полноэкранный режим" Foreground="#CCCCCC" FontSize="14" VerticalAlignment="Center"/>
+                        <ToggleSwitch x:Name="FullscreenSwitch" Grid.Column="1" IsChecked="True"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Автозапуск сервера" Foreground="#CCCCCC" FontSize="14" VerticalAlignment="Center"/>
+                        <ToggleSwitch x:Name="AutoStartSwitch" Grid.Column="1" IsChecked="True"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Server Info Section -->
+            <TextBlock Classes="sectionHeader" Text="ИНФОРМАЦИЯ"/>
+
+            <Border Classes="card">
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="IpAddressLabel"
+                               Text="IP адрес: определяется..."
+                               Foreground="#888888"
+                               FontSize="14"/>
+                    <TextBlock x:Name="ServerUrlLabel"
+                               Text="URL: http://0.0.0.0:9854"
+                               Foreground="#888888"
+                               FontSize="14"/>
+                    <TextBlock x:Name="ServerStatusLabel"
+                               Text="Статус: остановлен"
+                               Foreground="#888888"
+                               FontSize="14"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Server Control -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Button Grid.Column="0"
+                        Classes="success"
+                        Content="Запустить"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Click="OnStartServerClick"/>
+                <Button Grid.Column="1"
+                        Classes="danger"
+                        Content="Остановить"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Click="OnStopServerClick"/>
+            </Grid>
+
+            <!-- Save Button -->
+            <Button Classes="primary"
+                    Content="Сохранить настройки"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="0,8,0,0"
+                    Click="OnSaveClick"/>
+
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

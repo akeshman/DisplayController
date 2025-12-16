@@ -1,0 +1,67 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+
+# .NET
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.nupkg
+
+# Rider
+.idea/
+
+# macOS
+.DS_Store
+
+# Android
+*.apk
+*.aab
+*.dex
+*.class
+local.properties
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Android Studio
+*.iml
+.idea/
+*.log
+
+# Kotlin
+*.kotlin_module
+
+# MAUI
+*.mdb
+*.pdb
+
+# User-specific files
+*.rsuser
+*.user
+*.userosscache
+*.suo
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+# Secrets (never commit!)
+*.env
+secrets.json
+credentials.json
