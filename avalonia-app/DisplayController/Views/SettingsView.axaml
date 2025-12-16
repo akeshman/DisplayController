@@ -130,7 +130,7 @@
             </Border>
 
             <!-- Server Control -->
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Grid ColumnDefinitions="*,*" >
                 <Button Grid.Column="0"
                         Classes="success"
                         Content="Запустить"

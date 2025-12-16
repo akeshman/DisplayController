@@ -4,7 +4,7 @@ using Android.OS;
 using Android.Views;
 using Avalonia;
 using Avalonia.Android;
-using Avalonia.ReactiveUI;
+//using Avalonia.ReactiveUI;
 
 namespace DisplayController.Android;
 
@@ -56,21 +56,21 @@ public class MainActivity : AvaloniaMainActivity<App>
             if (controller != null)
             {
                 controller.Hide(WindowInsets.Type.StatusBars() | WindowInsets.Type.NavigationBars());
-                controller.SystemBarsBehavior = WindowInsetsControllerBehavior.ShowTransientBarsBySwipe;
+                controller.SystemBarsBehavior = (int)WindowInsetsControllerBehavior.ShowTransientBarsBySwipe;
             }
         }
         else
         {
-#pragma warning disable CA1422
-            Window?.DecorView.SystemUiVisibility = (StatusBarVisibility)(
-                SystemUiFlags.Fullscreen |
-                SystemUiFlags.HideNavigation |
-                SystemUiFlags.ImmersiveSticky |
-                SystemUiFlags.LayoutStable |
-                SystemUiFlags.LayoutFullscreen |
-                SystemUiFlags.LayoutHideNavigation
-            );
-#pragma warning restore CA1422
+//#pragma warning disable CA1422
+//            Window?.DecorView.SystemUiVisibility = (StatusBarVisibility)(
+//                SystemUiFlags.Fullscreen |
+//                SystemUiFlags.HideNavigation |
+//                SystemUiFlags.ImmersiveSticky |
+//                SystemUiFlags.LayoutStable |
+//                SystemUiFlags.LayoutFullscreen |
+//                SystemUiFlags.LayoutHideNavigation
+//            );
+//#pragma warning restore CA1422
         }
     }
 }
